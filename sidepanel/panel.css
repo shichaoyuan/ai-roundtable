@@ -41,7 +41,7 @@ html {
   --cta-primary-hover: #16A34A;   /* Green 600 */
 
   /* AI Brand Colors */
-  --ai-claude: #F97316;           /* Orange */
+  --ai-deepseek: #F97316;         /* Orange */
   --ai-chatgpt: #22C55E;          /* Green */
   --ai-gemini: #3B82F6;           /* Blue */
 
@@ -1108,7 +1108,7 @@ header .subtitle {
   letter-spacing: 0.5px;
 }
 
-#summary-content .ai-name.claude { color: var(--ai-claude); }
+#summary-content .ai-name.deepseek { color: var(--ai-deepseek); }
 #summary-content .ai-name.chatgpt { color: var(--ai-chatgpt); }
 #summary-content .ai-name.gemini { color: var(--ai-gemini); }
 

@@ -5,7 +5,7 @@
 
 > 让多个 AI 助手围桌讨论，交叉评价，深度协作
 
-一个 Chrome 扩展，让你像"会议主持人"一样，同时操控多个 AI（Claude、ChatGPT、Gemini），实现真正的 AI 圆桌会议。
+一个 Chrome 扩展，让你像"会议主持人"一样，同时操控多个 AI（DeepSeek、ChatGPT、Gemini），实现真正的 AI 圆桌会议。
 
 <!-- TODO: 添加 GIF 演示 -->
 <!-- ![Demo GIF](assets/demo.gif) -->
@@ -62,7 +62,7 @@ The focus is validating the **roundtable workflow**, not building software for i
 
 **EN**
 
-This project intentionally operates on the **web UIs** (Claude / ChatGPT / Gemini) instead of APIs.
+This project intentionally operates on the **web UIs** (DeepSeek / ChatGPT / Gemini) instead of APIs.
 
 In practice, **API and web chat often behave differently** — commonly due to model variants, hidden system settings, sampling parameters, or UI-specific features.
 
@@ -70,7 +70,7 @@ I'm currently most satisfied with, and calibrated to, the **web chat experience*
 
 **中文**
 
-这个项目刻意选择直接操作 **Claude / ChatGPT / Gemini 的网页端**，而不是使用 API。
+这个项目刻意选择直接操作 **DeepSeek / ChatGPT / Gemini 的网页端**，而不是使用 API。
 
 在实际使用中，**API 和 Web 端的表现往往并不一致**，常见原因包括：模型版本差异、隐藏的系统设置、采样参数，以及网页端特有的交互能力。
 
@@ -84,7 +84,7 @@ I'm currently most satisfied with, and calibrated to, the **web chat experience*
 - **多目标发送** - 一条消息同时发给多个 AI，对比回答
 - **文件上传** - 同时向多个 AI 发送图片或文档附件
 - **互评模式** - 让所有 AI 互相评价，对等参与（/mutual 命令）
-- **交叉引用** - 让 Claude 评价 ChatGPT 的回答，或反过来
+- **交叉引用** - 让 DeepSeek 评价 ChatGPT 的回答，或反过来
 - **讨论模式** - 两个 AI 就同一主题进行多轮深度讨论
 - **无需 API** - 直接操作网页界面，使用你现有的 AI 订阅
 
@@ -130,7 +130,7 @@ I'm currently most satisfied with, and calibrated to, the **web chat experience*
 ### 准备工作
 
 1. 打开 Chrome，登录以下 AI 平台（根据需要）：
-   - [Claude](https://claude.ai)
+   - [DeepSeek](https://chat.deepseek.com)
    - [ChatGPT](https://chatgpt.com)
    - [Gemini](https://gemini.google.com)
 
@@ -145,13 +145,13 @@ I'm currently most satisfied with, and calibrated to, the **web chat experience*
 ### 普通模式
 
 **基本发送**
-1. 勾选要发送的目标 AI（Claude / ChatGPT / Gemini）
+1. 勾选要发送的目标 AI（DeepSeek / ChatGPT / Gemini）
 2. 输入消息
 3. 按 Enter 或点击「发送」按钮
 
 **@ 提及语法**
 - 点击 @ 按钮快速插入 AI 名称
-- 或手动输入：`@Claude 你怎么看这个问题？`
+- 或手动输入：`@DeepSeek 你怎么看这个问题？`
 
 **互评（推荐）**
 
@@ -172,14 +172,14 @@ I'm currently most satisfied with, and calibrated to, the **web chat experience*
 
 两个 AI（自动检测）：
 ```
-@Claude 评价一下 @ChatGPT
+@DeepSeek 评价一下 @ChatGPT
 ```
 最后 @ 的是来源（被评价），前面的是目标（评价者）
 
 三个 AI（使用 /cross 命令）：
 ```
-/cross @Claude @Gemini <- @ChatGPT 评价一下
-/cross @ChatGPT <- @Claude @Gemini 对比一下
+/cross @DeepSeek @Gemini <- @ChatGPT 评价一下
+/cross @ChatGPT <- @DeepSeek @Gemini 对比一下
 ```
 
 **动作下拉菜单**：快速插入预设动作词（评价/借鉴/批评/补充/对比）
@@ -216,7 +216,7 @@ ai-roundtable/
 │   ├── panel.css          # 样式
 │   └── panel.js           # 控制逻辑
 ├── content/
-│   ├── claude.js          # Claude 页面注入脚本
+│   ├── deepseek.js        # DeepSeek 页面注入脚本
 │   ├── chatgpt.js         # ChatGPT 页面注入脚本
 │   └── gemini.js          # Gemini 页面注入脚本
 └── icons/                  # 扩展图标
@@ -251,8 +251,8 @@ ai-roundtable/
 
 - 依赖各 AI 平台的 DOM 结构，平台更新可能导致功能失效
 - 讨论模式固定 2 个参与者
-- 不支持 Claude Artifacts、ChatGPT Canvas 等特殊功能
-- **Gemini 不支持自动文件上传** - 由于 Google 的安全限制，Gemini 需要手动上传文件（Claude 和 ChatGPT 正常支持）
+- 不支持 DeepSeek 深度思考等特殊交互、ChatGPT Canvas 等特殊功能
+- **Gemini 不支持自动文件上传** - 由于 Google 的安全限制，Gemini 需要手动上传文件（DeepSeek 和 ChatGPT 正常支持）
 
 ---
 

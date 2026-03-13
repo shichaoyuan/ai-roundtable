@@ -2,7 +2,7 @@
 
 // URL patterns for each AI
 const AI_URL_PATTERNS = {
-  claude: ['claude.ai'],
+  deepseek: ['chat.deepseek.com'],
   chatgpt: ['chat.openai.com', 'chatgpt.com'],
   gemini: ['gemini.google.com']
 };
@@ -10,7 +10,7 @@ const AI_URL_PATTERNS = {
 // Store latest responses using chrome.storage.session (persists across service worker restarts)
 async function getStoredResponses() {
   const result = await chrome.storage.session.get('latestResponses');
-  return result.latestResponses || { claude: null, chatgpt: null, gemini: null };
+  return result.latestResponses || { deepseek: null, chatgpt: null, gemini: null };
 }
 
 async function setStoredResponse(aiType, content) {
@@ -68,9 +68,9 @@ async function handleMessage(message, sender) {
 async function getResponseFromContentScript(aiType) {
   try {
     const tab = await findAITab(aiType);
+    const responses = await getStoredResponses();
     if (!tab) {
       // Fallback to stored response if tab not found
-      const responses = await getStoredResponses();
       return { content: responses[aiType] };
     }
 
@@ -79,7 +79,15 @@ async function getResponseFromContentScript(aiType) {
       type: 'GET_LATEST_RESPONSE'
     });
 
-    return { content: response?.content || null };
+    const realtimeContent = (response?.content || '').trim();
+    if (realtimeContent.length > 0) {
+      // Keep session cache in sync with latest successful real-time extraction
+      await setStoredResponse(aiType, realtimeContent);
+      return { content: realtimeContent };
+    }
+
+    // If real-time extraction returns empty/null, fallback to captured cache.
+    return { content: responses[aiType] || null };
   } catch (err) {
     // Fallback to stored response on error
     console.log('[AI Panel] Failed to get response from content script:', err.message);

@@ -13,7 +13,7 @@
   ],
 
   "host_permissions": [
-    "https://claude.ai/*",
+    "https://chat.deepseek.com/*",
     "https://chat.openai.com/*",
     "https://chatgpt.com/*",
     "https://gemini.google.com/*"
@@ -29,8 +29,8 @@
 
   "content_scripts": [
     {
-      "matches": ["https://claude.ai/*"],
-      "js": ["content/claude.js"],
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": ["content/deepseek.js"],
       "run_at": "document_idle"
     },
     {
