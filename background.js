@@ -2,7 +2,7 @@
 
 // URL patterns for each AI
 const AI_URL_PATTERNS = {
-  claude: ['claude.ai'],
+  deepseek: ['deepseek.com'],
   chatgpt: ['chat.openai.com', 'chatgpt.com'],
   gemini: ['gemini.google.com']
 };
@@ -10,7 +10,7 @@ const AI_URL_PATTERNS = {
 // Store latest responses using chrome.storage.session (persists across service worker restarts)
 async function getStoredResponses() {
   const result = await chrome.storage.session.get('latestResponses');
-  return result.latestResponses || { claude: null, chatgpt: null, gemini: null };
+  return result.latestResponses || { deepseek: null, chatgpt: null, gemini: null };
 }
 
 async function setStoredResponse(aiType, content) {

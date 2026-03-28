@@ -36,9 +36,9 @@
     <div id="normal-mode">
       <section class="targets">
       <label class="target-label">
-        <input type="checkbox" id="target-claude" checked>
-        <span class="target-name">Claude</span>
-        <span class="status" id="status-claude"></span>
+        <input type="checkbox" id="target-deepseek" checked>
+        <span class="target-name">DeepSeek</span>
+        <span class="status" id="status-deepseek"></span>
       </label>
       <label class="target-label">
         <input type="checkbox" id="target-chatgpt" checked>
@@ -70,14 +70,14 @@
         </div>
         <div class="toolbar-divider"></div>
         <div class="toolbar-group mentions">
-          <button class="mention-btn" data-mention="@Claude" title="引用 Claude">@Claude</button>
+          <button class="mention-btn" data-mention="@DeepSeek" title="引用 DeepSeek">@DeepSeek</button>
           <button class="mention-btn" data-mention="@ChatGPT" title="引用 ChatGPT">@ChatGPT</button>
           <button class="mention-btn" data-mention="@Gemini" title="引用 Gemini">@Gemini</button>
         </div>
       </div>
       <textarea
         id="message-input"
-        placeholder="输入消息...&#10;&#10;互评: /mutual（基于当前回复）&#10;单向: @Claude 评价一下 @ChatGPT"
+        placeholder="输入消息...&#10;&#10;互评: /mutual（基于当前回复）&#10;单向: @DeepSeek 评价一下 @ChatGPT"
         rows="6"
       ></textarea>
       <!-- Bottom Action Bar -->
@@ -109,8 +109,8 @@
         </ul>
         <p class="help-subtitle">单向引用</p>
         <ul>
-          <li><code>@Claude 评价一下 @ChatGPT</code></li>
-          <li><code>/cross @Claude @Gemini <- @ChatGPT</code></li>
+          <li><code>@DeepSeek 评价一下 @ChatGPT</code></li>
+          <li><code>/cross @DeepSeek @Gemini <- @ChatGPT</code></li>
         </ul>
       </details>
     </section>
@@ -124,8 +124,8 @@
           <label>参与者：</label>
           <div class="participant-options">
             <label class="participant-option">
-              <input type="checkbox" name="participant" value="claude" checked>
-              <span class="target-name claude">Claude</span>
+              <input type="checkbox" name="participant" value="deepseek" checked>
+              <span class="target-name deepseek">DeepSeek</span>
             </label>
             <label class="participant-option">
               <input type="checkbox" name="participant" value="chatgpt" checked>
@@ -155,7 +155,7 @@
         <div class="discussion-header">
           <div class="discussion-info">
             <span class="round-badge" id="round-badge">第 1 轮</span>
-            <span class="participants-badge" id="participants-badge">Claude vs ChatGPT</span>
+            <span class="participants-badge" id="participants-badge">DeepSeek vs ChatGPT</span>
           </div>
           <button class="end-btn" id="end-discussion-btn">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
